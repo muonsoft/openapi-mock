@@ -1,6 +1,7 @@
 package loader
 
 import (
+	"net/url"
 	"testing"
 
 	"github.com/getkin/kin-openapi/openapi3"
@@ -9,11 +10,11 @@ import (
 )
 
 func TestAutoLoader_LoadFromURI_FileName_SpecificationLoadedFromFile(t *testing.T) {
-	const filename = "/file/path/specification.json"
+	const filename = "/file/path/specification #1.json"
 	swaggerLoader := &mockExternalLoader{}
 	loader := &autoLoader{loader: swaggerLoader}
 	expectedSwagger := &openapi3.T{}
-	swaggerLoader.On("LoadFromFile", filename).Return(expectedSwagger, nil)
+	swaggerLoader.On("LoadFromURI", &url.URL{Path: filename}).Return(expectedSwagger, nil)
 
 	swagger, err := loader.LoadFromURI(filename)
 
